@@ -1,0 +1,193 @@
+/* Mejoras visuales: tema oscuro, scroll, cursor, escritura, estado y timeline. */
+body.dark-theme {
+  --bg: #0d1720;
+  --bg-soft: rgba(17, 31, 43, 0.72);
+  --card: rgba(22, 39, 54, 0.84);
+  --text: #f5f1e8;
+  --muted: #c3d0d2;
+  --line: rgba(245, 241, 232, 0.14);
+  --accent: #54b6b8;
+  --accent-dark: #9edfd8;
+  --accent-soft: rgba(84, 182, 184, 0.16);
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+  background:
+    radial-gradient(circle at top left, rgba(84, 182, 184, 0.18), transparent 28%),
+    radial-gradient(circle at right 10%, rgba(218, 90, 42, 0.12), transparent 26%),
+    linear-gradient(160deg, #071018 0%, #102333 48%, #141116 100%);
+}
+
+.scroll-progress {
+  /* Barra que muestra cuanto se ha recorrido de la pagina. */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--progress);
+  height: 4px;
+  z-index: 20;
+  background: linear-gradient(90deg, var(--accent), #49a2a7, #ffc468);
+  box-shadow: 0 0 18px rgba(73, 162, 167, 0.42);
+  transition: width 80ms linear;
+}
+
+.cursor-light {
+  /* Luz suave que sigue el cursor para dar profundidad. */
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 68%);
+  mix-blend-mode: overlay;
+  z-index: 2;
+  transition: opacity 180ms ease;
+}
+
+.top-link.is-active {
+  color: var(--accent-dark);
+}
+
+.theme-toggle {
+  width: 48px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(73, 162, 167, 0.36);
+}
+
+.typing-text::after {
+  /* Cursor parpadeante usado por el efecto de escritura en JavaScript. */
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 6px;
+  background: var(--accent-dark);
+  vertical-align: -0.14em;
+  animation: blink 0.8s steps(2, start) infinite;
+}
+
+.hero-card:hover,
+.panel:hover {
+  transform: translateY(-4px);
+}
+
+.status-card {
+  /* Bloque pequeno de estado dentro de la tarjeta de perfil. */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #49a2a7;
+  box-shadow: 0 0 0 8px rgba(73, 162, 167, 0.14);
+  animation: pulseDot 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.status-card strong,
+.status-card span {
+  display: block;
+}
+
+.status-card span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.skill-chip.is-selected {
+  /* Estado visual cuando el usuario selecciona una habilidad. */
+  color: #fffaf5;
+  background: linear-gradient(135deg, var(--accent), #49a2a7);
+  border-color: transparent;
+  box-shadow: 0 12px 28px rgba(73, 162, 167, 0.2);
+}
+
+.timeline {
+  /* Seccion de proceso organizada en tres pasos. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.timeline article {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.timeline article:hover {
+  transform: translateY(-5px);
+  border-color: rgba(73, 162, 167, 0.36);
+}
+
+.timeline span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.timeline h3 {
+  margin: 0 0 8px;
+}
+
+.timeline p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(73, 162, 167, 0.14);
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 12px rgba(73, 162, 167, 0.05);
+  }
+}
+
+@media (max-width: 860px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,82 @@
+/* Animaciones extra: fondo de particulas, tarjetas 3D, brillo y badge flotante. */
+.tech-background {
+  /* Canvas fijo usado por animaciones.js para dibujar particulas. */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.48;
+}
+
+.tilt-card {
+  /* Permite que las tarjetas tengan efecto 3D al mover el mouse. */
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card::before {
+  /* Brillo interno que cambia segun la posicion del cursor. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--shine-x, 50%) var(--shine-y, 50%),
+    rgba(255, 255, 255, 0.28),
+    transparent 34%
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.tilt-card:hover::before {
+  opacity: 1;
+}
+
+.hero-card,
+.highlight-card,
+.timeline article,
+.social-link {
+  transform-style: preserve-3d;
+}
+
+.floating-badge {
+  /* Insignia agregada con JavaScript para mostrar actividad dinamica. */
+  position: absolute;
+  right: 26px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  box-shadow: 0 16px 40px rgba(75, 48, 29, 0.14);
+  animation: badgeFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-background,
+  .floating-badge {
+    display: none;
+  }
+}
